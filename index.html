@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADIN Earthquake Lab — magnitude, energy and shaking in simple words</title>
+<meta name="description" content="Free offline earthquake lab: why magnitude 7 is not a little bigger than 6 — energy and TNT equivalents, comparing quakes, the largest ever recorded, P and S waves and distance, depth, fault slip and moment magnitude, how often each size happens, aftershocks, and Mercalli intensity. Education only, not a prediction or warning service.">
+<style>
+  :root{--bg:#0b1220;--card:#131c30;--card2:#0f1729;--line:#26355a;--ink:#e8eefb;--muted:#9db0d0;
+    --green:#4cc38a;--amber:#f5b84c;--pink:#f27ea9;--blue:#5aa9e6;--red:#ef6f6f;--violet:#b18cff;--orange:#f59e5c}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+  .wrap{max-width:1080px;margin:0 auto;padding:24px 16px 64px}
+  header{padding:28px 0 8px}
+  .brand{color:var(--orange);font-weight:700;letter-spacing:.14em;font-size:13px}
+  h1{font-size:clamp(28px,5vw,42px);margin:6px 0 8px;line-height:1.15}
+  .sub{color:var(--muted);max-width:780px;font-size:17px}
+  nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+  nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);padding:7px 13px;border-radius:999px;font-size:14px}
+  nav a:hover{border-color:var(--orange)}
+  section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:22px 0}
+  h2{margin:0 0 6px;font-size:23px} h3{margin:18px 0 6px;font-size:17px}
+  .plain{color:var(--muted);max-width:840px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:16px 0}
+  label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
+  input,select{width:100%;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px}
+  input[type=range]{padding:0;accent-color:var(--orange)}
+  input:focus,select:focus{outline:2px solid var(--orange);outline-offset:1px}
+  .answer{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
+  .big{font-size:clamp(20px,3.4vw,27px);font-weight:750;line-height:1.3}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
+  .chip{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13.5px;background:var(--card)}
+  .chip b{color:var(--orange)}
+  ol.steps{margin:10px 0 2px;padding-left:22px;color:var(--muted)} ol.steps li{margin:4px 0} ol.steps b{color:var(--ink)}
+  .warn{border-left:4px solid var(--amber);padding:8px 14px;background:rgba(245,184,76,.08);border-radius:0 10px 10px 0;margin-top:12px;color:#f3d9a4}
+  .good{border-left-color:var(--green);background:rgba(76,195,138,.08);color:#bfe9d2}
+  .danger{border-left-color:var(--red);background:rgba(239,111,111,.08);color:#f6caca}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  tr.clickable{cursor:pointer} tr.clickable:hover td{background:rgba(245,158,92,.07)}
+  .scroll{overflow-x:auto}
+  .presets{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px}
+  button{background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:14px;cursor:pointer}
+  button:hover{border-color:var(--orange)}
+  .learn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+  .learn-card{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .learn-card h3{margin:0 0 6px;font-size:16px;color:var(--orange)}
+  .learn-card p{margin:0;color:var(--muted);font-size:15px}
+  .quiz-q{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+  .quiz-q p{margin:0 0 10px;font-weight:650}
+  .quiz-opts{display:flex;flex-wrap:wrap;gap:8px}
+  .quiz-opts button.right{background:var(--green);border-color:var(--green);color:#06251a;font-weight:700}
+  .quiz-opts button.wrong{background:var(--red);border-color:var(--red);color:#2b0a0a;font-weight:700}
+  .why{color:var(--muted);margin-top:10px;font-size:15px}
+  footer{color:var(--muted);text-align:center;padding:26px 0 6px;font-size:14px} footer a{color:var(--blue)}
+  code{background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:14px}
+  .formula{font-size:18px;font-weight:700;color:var(--amber)}
+  .scalebar{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;margin:14px 0 4px}
+  .scalebar div{height:34px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#0b1220;opacity:.35}
+  .scalebar div.on{opacity:1;outline:2px solid #fff}
+  svg.diagram{width:100%;height:auto;background:var(--card2);border:1px solid var(--line);border-radius:14px;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">ADIN · GEOLOGY IN SIMPLE WORDS</div>
+  <h1>Earthquake Lab</h1>
+  <p class="sub">When the news says magnitude 7 instead of 6, that is not “one more”.
+  The ground-wave is <b>10 times</b> bigger and the energy is about <b>32 times</b> more.
+  This lab lets you feel that hidden multiplication — compare quakes, meet the largest
+  ever recorded, time the waves, and see why the same magnitude can be harmless in one
+  place and deadly in another. Works offline, one file.</p>
+  <div class="warn"><b>Honest first:</b> this is education, not a warning service and not a
+  prediction. Nobody can predict the day and place of an earthquake. For real alerts and
+  safety instructions, follow your local authorities and geological survey.</div>
+  <nav>
+    <a href="#magnitude">Magnitude &amp; energy</a><a href="#compare">Compare two</a>
+    <a href="#largest">Largest ever</a><a href="#waves">Waves &amp; distance</a>
+    <a href="#depth">Depth &amp; distance</a><a href="#moment">Fault slip</a>
+    <a href="#often">How often · aftershocks</a><a href="#intensity">Intensity</a>
+    <a href="#safety">Staying safe</a><a href="#learn">Learn</a><a href="#quiz">Quiz</a>
+  </nav>
+</header>
+
+<section id="magnitude">
+  <h2>1 · One number that multiplies</h2>
+  <p class="plain">Magnitude is a <b>logarithm</b> — a counting-by-multiplying scale, like
+  counting money in “times ten” steps instead of single coins. Each whole step up:
+  wave height (amplitude) ×10, energy ×10<sup>1.5</sup> ≈ ×31.6. Scientists estimate the
+  radiated energy with <span class="formula">log₁₀ E = 1.5 × M + 4.8</span> (E in joules).
+  Drag the slider and watch how fast the energy runs away.</p>
+  <div class="grid">
+    <div><label for="mag">Magnitude M (0 to 10)</label>
+      <input id="mag" type="range" min="0" max="10" step="0.1" value="6">
+      <input id="mag-num" type="number" min="-2" max="10.5" step="0.1" value="6" aria-label="Magnitude number"></div>
+  </div>
+  <div class="presets" id="mag-presets"></div>
+  <div class="scalebar" id="scalebar" aria-hidden="true"></div>
+  <div class="answer" id="mag-answer"></div>
+</section>
+
+<section id="compare">
+  <h2>2 · How much bigger is one than the other?</h2>
+  <p class="plain">Put any two magnitudes side by side. This is the question the news
+  almost never answers: a 7.8 is not “a bit more” than a 6.3 — it is about
+  <b>180 times</b> the energy. The lab also answers the reverse: how many small quakes
+  would you need to equal one big one? (Energy-wise only — damage does not add up the same way.)</p>
+  <div class="grid">
+    <div><label for="cmp-a">First magnitude</label><input id="cmp-a" type="number" step="0.1" value="7.8"></div>
+    <div><label for="cmp-b">Second magnitude</label><input id="cmp-b" type="number" step="0.1" value="6.3"></div>
+  </div>
+  <div class="answer" id="cmp-answer"></div>
+</section>
+
+<section id="largest">
+  <h2>3 · The largest earthquakes ever recorded</h2>
+  <p class="plain">These are the giants of the instrument record (moment magnitude,
+  USGS list). Every one happened where an ocean plate dives under another plate.
+  Tap any row to load it into the explorer above. Notice the last column: how many
+  magnitude-6 quakes equal its energy.</p>
+  <div class="scroll"><table id="largest-table">
+    <thead><tr><th class="num">M</th><th>Where</th><th>When (UTC)</th><th class="num">Energy ≈</th><th class="num">TNT ≈</th><th class="num">= how many M6?</th></tr></thead>
+    <tbody></tbody></table></div>
+  <p class="plain">Magnitudes from before about 1960 are re-measured from old records and
+  can move by a tenth or two. The 2025 Kamchatka quake (M8.8) joined this list recently —
+  proof the list is alive, not history-book only.</p>
+</section>
+
+<section id="waves">
+  <h2>4 · Two waves, one clock: finding the distance</h2>
+  <p class="plain">An earthquake sends out two main waves through rock. <b>P-waves</b>
+  (push-pull, like sound) are fast — about 6 km/s in crust rock. <b>S-waves</b>
+  (side-to-side shaking) are slower — about 3.5 km/s — and usually shake harder.
+  Because both start together, the gap between their arrivals is a clock that tells
+  the distance: roughly <b>8 km for every second</b> of S-minus-P gap. This is also why
+  early-warning systems work: they catch the fast P-wave and warn before the S-wave arrives.</p>
+  <div class="grid">
+    <div><label for="wave-dist">Distance to the quake (km)</label><input id="wave-dist" type="number" step="any" min="0" value="120"></div>
+    <div><label for="wave-sp">…or S-minus-P gap you measured (seconds)</label><input id="wave-sp" type="number" step="any" min="0" value="14.3"></div>
+  </div>
+  <svg class="diagram" id="seismo" viewBox="0 0 960 240" role="img" aria-label="Illustrated seismogram showing P arrival then larger S arrival"></svg>
+  <div class="answer" id="wave-answer"></div>
+  <p class="plain">The drawing is an <b>illustration</b> built from the two arrival times —
+  not a real seismogram. Real speeds change with rock type and depth, so treat distances
+  here as good estimates, not survey measurements. One station gives a distance (a circle
+  on the map); three stations' circles cross at the epicentre.</p>
+</section>
+
+<section id="depth">
+  <h2>5 · Why the same magnitude can kill or barely be felt</h2>
+  <p class="plain">Magnitude measures the <b>source</b>. What you feel depends on how far
+  the energy travelled to reach you — including straight down. A shallow M6 under a city
+  can be far deadlier than a deep M7 under the ocean. Depth classes: <b>shallow</b> under
+  70 km (most damage), <b>intermediate</b> 70–300 km, <b>deep</b> 300–700 km.</p>
+  <div class="grid">
+    <div><label for="dep-mag">Magnitude</label><input id="dep-mag" type="number" step="0.1" value="6.3"></div>
+    <div><label for="dep-epi">Distance on the map to epicentre (km)</label><input id="dep-epi" type="number" step="any" min="0" value="10"></div>
+    <div><label for="dep-depth">Depth below surface (km)</label><input id="dep-depth" type="number" step="any" min="0" max="700" value="10"></div>
+  </div>
+  <div class="presets" id="dep-presets"></div>
+  <div class="answer" id="dep-answer"></div>
+</section>
+
+<section id="moment">
+  <h2>6 · Where moment magnitude really comes from</h2>
+  <p class="plain">Modern magnitudes are usually <b>moment magnitude (Mw)</b>, built from
+  the fault itself: how stiff the rock is × how much fault area slipped × how far it
+  slipped. <span class="formula">M₀ = μ × A × D</span>, then
+  <span class="formula">Mw = ⅔ × (log₁₀ M₀ − 9.1)</span> with M₀ in newton-metres.
+  The old Richter (local) scale saturates — it stops growing properly above about M6.5 —
+  which is why big quakes are reported in Mw even when the news still says “Richter”.</p>
+  <div class="grid">
+    <div><label for="mom-mu">Rock stiffness μ (GPa, typical 30)</label><input id="mom-mu" type="number" step="any" min="0" value="30"></div>
+    <div><label for="mom-len">Fault length that slipped (km)</label><input id="mom-len" type="number" step="any" min="0" value="50"></div>
+    <div><label for="mom-wid">Fault width that slipped (km)</label><input id="mom-wid" type="number" step="any" min="0" value="20"></div>
+    <div><label for="mom-slip">Average slip (metres)</label><input id="mom-slip" type="number" step="any" min="0" value="2"></div>
+  </div>
+  <div class="answer" id="mom-answer"></div>
+</section>
+
+<section id="often">
+  <h2>7 · How often — and what comes after</h2>
+  <p class="plain">Small quakes are common, giants are rare, in a very regular way:
+  each magnitude step up happens about <b>10 times less often</b>
+  (the Gutenberg–Richter law, log₁₀ N = a − bM with b ≈ 1). Long-term worldwide
+  averages (USGS): about 1 quake of M8+ a year, ~15 of M7–7.9, ~134 of M6–6.9,
+  ~1,319 of M5–5.9. An average is not a schedule — some years have none, some have several.</p>
+  <div class="scroll"><table id="often-table">
+    <thead><tr><th>Magnitude</th><th>Class</th><th class="num">About how many per year, worldwide</th><th>Plain words</th></tr></thead>
+    <tbody></tbody></table></div>
+  <h3>Aftershocks: the ground keeps adjusting</h3>
+  <p class="plain">After a big quake, smaller ones follow in the same area — aftershocks.
+  Two honest rules of thumb: the largest aftershock is usually about <b>1.2 magnitudes
+  smaller</b> than the main quake (Båth's law), and their rate falls off roughly as
+  <b>1 ÷ time</b> (Omori's law) — busy first days, then a long tail. Aftershocks can
+  still damage already-weakened buildings, which is why officials keep people out.</p>
+  <div class="grid">
+    <div><label for="aft-mag">Main quake magnitude</label><input id="aft-mag" type="number" step="0.1" value="7.8"></div>
+    <div><label for="aft-days">Days since the main quake</label><input id="aft-days" type="number" step="any" min="0" value="7"></div>
+  </div>
+  <div class="answer" id="aft-answer"></div>
+</section>
+
+<section id="intensity">
+  <h2>8 · Magnitude is one number; intensity is a map</h2>
+  <p class="plain"><b>Magnitude</b> = size at the source, one number per quake.
+  <b>Intensity</b> (Modified Mercalli, I–XII) = how strong the shaking and damage were
+  <i>at a place</i> — so one quake has many intensities, strongest near the epicentre.
+  Soft soil can shake much harder than solid rock at the same distance, and weak
+  buildings turn the same shaking into far worse intensity.</p>
+  <div class="scroll"><table id="mmi-table">
+    <thead><tr><th>MMI</th><th>Shaking</th><th>What people see</th></tr></thead>
+    <tbody></tbody></table></div>
+</section>
+
+<section id="safety">
+  <h2>9 · Staying safe (general education)</h2>
+  <div class="learn-grid">
+    <div class="learn-card"><h3>During shaking: Drop, Cover, Hold On</h3>
+      <p>Drop to the ground, cover your head and neck under a sturdy table if one is near,
+      hold on until shaking stops. Stay away from glass and tall furniture that can fall.
+      Do not run outside during shaking — falling pieces near doors and walls injure many people.</p></div>
+    <div class="learn-card"><h3>If you are outside</h3>
+      <p>Move to an open area away from buildings, walls, trees and power lines, then drop
+      and cover your head. If driving, pull over away from bridges and overpasses and stay in the car.</p></div>
+    <div class="learn-card"><h3>Near the sea after a strong quake</h3>
+      <p>Strong or long shaking near the coast is nature's tsunami warning. Move to high
+      ground immediately — do not wait for an official message, and do not go back for belongings.</p></div>
+    <div class="learn-card"><h3>After shaking stops</h3>
+      <p>Expect aftershocks. Check for injuries, gas smells and damaged wires; leave a badly
+      damaged building carefully. Follow local authorities — they know your area's real risks.</p></div>
+    <div class="learn-card"><h3>Before any quake</h3>
+      <p>Secure tall furniture, keep heavy things low, know how to turn off gas/water/power,
+      and keep water, a torch, a whistle and basic medicine where you can reach them.</p></div>
+    <div class="learn-card"><h3>What nobody can do</h3>
+      <p>Nobody can predict the exact day, place and size of an earthquake. Anyone selling
+      that is not being honest. Forecasts talk about chances over years — like weather
+      climate, not tomorrow's rain.</p></div>
+  </div>
+</section>
+
+<section id="learn">
+  <h2>Learn — the whole story in eight cards</h2>
+  <div class="learn-grid" id="learn-grid"></div>
+</section>
+
+<section id="quiz">
+  <h2>Quiz — check the multiplication stuck</h2>
+  <p class="plain">Eight questions. Every answer is computed by the same maths as the
+  tools above — no memorising needed if the idea is clear.</p>
+  <div id="quiz-box"></div>
+  <div class="answer" id="quiz-score" hidden></div>
+</section>
+
+<footer>Built by ADIN — <a href="https://adin-company.netlify.app">adin-company.netlify.app</a><br>
+Education only. Energy figures are estimates from the standard magnitude–energy relation;
+real radiated energy varies. Largest-quake and frequency data: USGS.</footer>
+</div>
+<script>
+"use strict";
+// CORE-START
+/* Pure logic core: no DOM. Extracted and tested by tests/run-tests.js. */
+var TNT_JOULES_PER_TONNE = 4.184e9; /* exact definition of tonne-of-TNT equivalent */
+var P_SPEED = 6.0, S_SPEED = 3.5;   /* km/s, typical crust values used in teaching */
+
+function energyJoules(m){ return Math.pow(10, 1.5*m + 4.8); }        /* Gutenberg-Richter relation, joules */
+function magnitudeFromEnergy(j){ return (Math.log10(j) - 4.8) / 1.5; }
+function tntTonnes(m){ return energyJoules(m) / TNT_JOULES_PER_TONNE; }
+function seismicMoment(m){ return Math.pow(10, 1.5*m + 9.1); }       /* N·m */
+function magnitudeFromMoment(m0){ return (2/3) * (Math.log10(m0) - 9.1); }
+function momentFromFault(muGPa, lengthKm, widthKm, slipM){
+  var mu = muGPa*1e9, area = lengthKm*1000 * (widthKm*1000);
+  return mu * area * slipM;
+}
+function amplitudeRatio(a,b){ return Math.pow(10, a-b); }            /* a vs b */
+function energyRatio(a,b){ return Math.pow(10, 1.5*(a-b)); }
+function equivalentCount(big, small){ return energyRatio(big, small); } /* how many 'small' equal one 'big' in energy */
+function magnitudeClass(m){
+  if(m < 2) return {name:"Micro", felt:"Usually not felt; instruments record it."};
+  if(m < 4) return {name:"Minor", felt:"Often felt near the epicentre; damage is rare."};
+  if(m < 5) return {name:"Light", felt:"Felt by many; dishes rattle, minor damage possible."};
+  if(m < 6) return {name:"Moderate", felt:"Felt widely; can damage weak buildings near the epicentre."};
+  if(m < 7) return {name:"Strong", felt:"Can cause serious damage in populated areas, especially if shallow."};
+  if(m < 8) return {name:"Major", felt:"Serious damage over a large area."};
+  return {name:"Great", felt:"Severe damage over a very large area; can send tsunamis across an ocean."};
+}
+function depthClass(km){
+  if(km < 70) return {name:"Shallow", note:"Most damaging kind: the energy starts close to homes."};
+  if(km <= 300) return {name:"Intermediate", note:"Felt over a wider area, usually less intense at the surface."};
+  return {name:"Deep", note:"Rarely causes severe surface damage, but can be felt very far away."};
+}
+function hypocentralDistance(epiKm, depthKm){ return Math.sqrt(epiKm*epiKm + depthKm*depthKm); }
+function waveTimes(distanceKm, vp, vs){
+  vp = vp || P_SPEED; vs = vs || S_SPEED;
+  return {p: distanceKm/vp, s: distanceKm/vs, gap: distanceKm/vs - distanceKm/vp};
+}
+function distanceFromSP(gapSeconds, vp, vs){
+  vp = vp || P_SPEED; vs = vs || S_SPEED;
+  return gapSeconds / (1/vs - 1/vp);
+}
+/* Geometric spreading illustration only: wave energy density falls ~1/r^2.
+   Returns density relative to the same quake at 10 km hypocentral distance. */
+function spreadingRelative(hypoKm){ var r = Math.max(hypoKm, 1); return (10/r)*(10/r); }
+function richterLocalAt100km(amplitudeMm){ return Math.log10(amplitudeMm) + 3; } /* 1 mm at 100 km = M3 by definition */
+function amplitudeMmAt100km(m){ return Math.pow(10, m-3); }
+
+var LARGEST = [
+  {m:9.5, where:"Valdivia, Chile", when:"22 May 1960"},
+  {m:9.2, where:"Prince William Sound, Alaska, USA", when:"28 Mar 1964"},
+  {m:9.1, where:"Off northern Sumatra, Indonesia", when:"26 Dec 2004"},
+  {m:9.1, where:"Tōhoku, Japan", when:"11 Mar 2011"},
+  {m:9.0, where:"Kamchatka, Russia", when:"4 Nov 1952"},
+  {m:8.8, where:"Ecuador–Colombia coast", when:"31 Jan 1906"},
+  {m:8.8, where:"Maule, Chile", when:"27 Feb 2010"},
+  {m:8.8, where:"Kamchatka, Russia", when:"29 Jul 2025"},
+  {m:8.7, where:"Rat Islands, Alaska, USA", when:"4 Feb 1965"},
+  {m:8.6, where:"Assam–Tibet (Arunachal Pradesh, India)", when:"15 Aug 1950"}
+];
+var FREQUENCY = [ /* USGS long-term worldwide averages */
+  {band:"8.0 and higher", cls:"Great", perYear:1, words:"About one a year — some years none, some years more."},
+  {band:"7.0 – 7.9", cls:"Major", perYear:15, words:"Roughly one a month, worldwide."},
+  {band:"6.0 – 6.9", cls:"Strong", perYear:134, words:"One every few days, worldwide."},
+  {band:"5.0 – 5.9", cls:"Moderate", perYear:1319, words:"Several every day, worldwide."},
+  {band:"4.0 – 4.9", cls:"Light", perYear:13000, words:"Dozens every day (estimated)."},
+  {band:"3.0 – 3.9", cls:"Minor", perYear:130000, words:"Hundreds every day (estimated)."}
+];
+var MMI = [
+  ["I","Not felt","Only instruments notice."],
+  ["II","Weak","A few people at rest feel it; hanging lamps may swing."],
+  ["III","Weak","Felt indoors like a passing truck; duration can be estimated."],
+  ["IV","Light","Felt by many indoors; dishes and windows rattle."],
+  ["V","Moderate","Felt by nearly everyone; some dishes break, plaster cracks."],
+  ["VI","Strong","Felt by all; heavy furniture moves, some plaster falls."],
+  ["VII","Very strong","Hard to stand; damage in weak buildings, chimneys break."],
+  ["VIII","Severe","Steering a car is hard; weak buildings badly damaged."],
+  ["IX","Violent","General panic; well-built buildings damaged, ground cracks."],
+  ["X","Extreme","Many buildings destroyed; rails bend, landslides."],
+  ["XI","Extreme","Few structures remain standing; bridges destroyed."],
+  ["XII","Extreme","Total destruction; waves seen on the ground, objects thrown up."]
+];
+function bathLargestAftershock(m){ return m - 1.2; }                 /* Båth's law, rule of thumb */
+function omoriRelativeRate(days, c, p){                              /* rate vs day-1 rate, Omori law */
+  c = (c===undefined?0.1:c); p = (p===undefined?1:p);
+  return Math.pow((1+c)/(days+c), p);
+}
+function fmtSci(x, digits){
+  if(x===0) return "0";
+  var e = Math.floor(Math.log10(Math.abs(x))), mant = x/Math.pow(10,e);
+  var sup = String(e).replace(/-/g,"⁻").replace(/\d/g,function(d){return "⁰¹²³⁴⁵⁶⁷⁸⁹"[+d];});
+  return mant.toFixed(digits===undefined?2:digits) + " × 10" + sup;
+}
+function fmtBig(x){
+  if(!isFinite(x)) return "—";
+  if(Math.abs(x) >= 1e12) return fmtSci(x,2);
+  if(Math.abs(x) >= 1000) return Math.round(x).toLocaleString("en-US");
+  if(Math.abs(x) >= 10) return (Math.round(x*10)/10).toLocaleString("en-US");
+  if(Math.abs(x) >= 0.01) return String(Math.round(x*100)/100);
+  return fmtSci(x,2);
+}
+function tntWords(m){
+  var t = tntTonnes(m);
+  if(t < 0.001) return fmtBig(t*1e6) + " grams of TNT";
+  if(t < 1) return fmtBig(t*1000) + " kg of TNT";
+  if(t < 1000) return fmtBig(t) + " tonnes of TNT";
+  if(t < 1e6) return fmtBig(t/1000) + " thousand tonnes (kilotonnes) of TNT";
+  if(t < 1e9) return fmtBig(t/1e6) + " million tonnes (megatonnes) of TNT";
+  return fmtBig(t/1e9) + " billion tonnes (gigatonnes) of TNT";
+}
+function makeQuiz(){
+  var qs = [];
+  qs.push({q:"Magnitude 7 compared with magnitude 6 — how much more energy?",
+    opts:["About 2 times","About 10 times","About 32 times"], right:2,
+    why:"Energy multiplies by 10^1.5 ≈ 31.6 for each whole magnitude step."});
+  qs.push({q:"And the wave height (amplitude) from M6 to M7 grows by…",
+    opts:["10 times","32 times","100 times"], right:0,
+    why:"Amplitude ×10 per step; energy ×32. Two different multiplications."});
+  qs.push({q:"How many M5 quakes equal one M7 in energy?",
+    opts:["About 32","About 100","About 1,000"], right:2,
+    why:"Two steps: 31.6 × 31.6 ≈ 1,000."});
+  var gap = waveTimes(240).gap;
+  qs.push({q:"P and S arrivals are " + gap.toFixed(0) + " seconds apart. About how far is the quake?",
+    opts:["About 60 km","About 240 km","About 960 km"], right:1,
+    why:"Roughly 8 km per second of S-minus-P gap: " + gap.toFixed(0) + " s × 8 ≈ " + Math.round(distanceFromSP(gap)) + " km."});
+  qs.push({q:"A shallow M6.3 under a city vs a deep M7 under the ocean — which usually damages more?",
+    opts:["The M7, always","The shallow M6.3 can damage far more","They are equal"], right:1,
+    why:"Magnitude is the source; damage depends on depth, distance, soil and buildings."});
+  qs.push({q:"The largest earthquake ever recorded was…",
+    opts:["M9.5, Chile, 1960","M9.1, Japan, 2011","M8.8, Chile, 2010"], right:0,
+    why:"Valdivia, Chile, 22 May 1960 — M9.5, still the record."});
+  qs.push({q:"About how many M7–7.9 quakes happen worldwide in a year?",
+    opts:["About 1","About 15","About 1,300"], right:1,
+    why:"USGS long-term average: ~15 major (M7s) and ~1 great (M8+) per year."});
+  qs.push({q:"After an M7.8 main quake, the largest aftershock is usually around…",
+    opts:["M7.7","M6.6","M5.0"], right:1,
+    why:"Båth's law: about 1.2 magnitudes smaller — " + bathLargestAftershock(7.8).toFixed(1) + " here. Still dangerous for weakened buildings."});
+  return qs;
+}
+// CORE-END
+
+/* ---------- UI ---------- */
+function $(id){ return document.getElementById(id); }
+function num(id){ var v = parseFloat($(id).value); return isFinite(v) ? v : NaN; }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+/* 1 magnitude */
+var SCALE_COLORS = ["#8ecae6","#8ecae6","#a7d8a7","#a7d8a7","#f5e08c","#f5c86e","#f59e5c","#ef7d5c","#e85d5d","#d64545","#b91c1c"];
+(function(){ var bar = $("scalebar"), html = "";
+  for(var i=0;i<=10;i++) html += '<div id="scale-'+i+'" style="background:'+SCALE_COLORS[i]+'">'+i+'</div>';
+  bar.innerHTML = html; })();
+var MAG_PRESETS = [[3,"M3 · minor"],[5,"M5 · moderate"],[6.3,"M6.3 · Herat 2023 size"],[7.8,"M7.8 · Türkiye–Syria 2023 size"],[9.1,"M9.1 · Tōhoku 2011"],[9.5,"M9.5 · Chile 1960 record"]];
+$("mag-presets").innerHTML = MAG_PRESETS.map(function(p,i){ return '<button data-i="'+i+'">'+p[1]+'</button>'; }).join("");
+$("mag-presets").addEventListener("click", function(e){
+  var b = e.target.closest("button"); if(!b) return;
+  var m = MAG_PRESETS[+b.dataset.i][0]; $("mag").value = m; $("mag-num").value = m; renderMag();
+});
+function renderMag(){
+  var m = num("mag-num"); if(!isFinite(m)){ $("mag-answer").innerHTML = "Type a magnitude."; return; }
+  var cls = magnitudeClass(m);
+  for(var i=0;i<=10;i++){ var el = $("scale-"+i); if(el) el.className = (Math.round(m)===i ? "on" : ""); }
+  $("mag-answer").innerHTML =
+    '<div class="big">M' + m.toFixed(1) + ' — ' + cls.name + '</div>' +
+    '<p class="plain" style="margin:6px 0 0">' + cls.felt + '</p>' +
+    '<div class="chips">' +
+    '<span class="chip">Energy ≈ <b>' + fmtSci(energyJoules(m)) + ' joules</b></span>' +
+    '<span class="chip">≈ <b>' + tntWords(m) + '</b></span>' +
+    '<span class="chip">Seismic moment ≈ <b>' + fmtSci(seismicMoment(m)) + ' N·m</b></span>' +
+    '<span class="chip">Wave height at 100 km (Richter reference) ≈ <b>' + fmtBig(amplitudeMmAt100km(m)) + ' mm</b></span>' +
+    '</div>' +
+    '<ol class="steps"><li>log₁₀ E = 1.5 × <b>' + m.toFixed(1) + '</b> + 4.8 = <b>' + (1.5*m+4.8).toFixed(2) + '</b></li>' +
+    '<li>So E ≈ 10<sup>' + (1.5*m+4.8).toFixed(2) + '</sup> = <b>' + fmtSci(energyJoules(m)) + ' J</b> (an estimate — real radiated energy varies).</li>' +
+    '<li>One step up from here (M' + (m+1).toFixed(1) + ') would be <b>10× the wave height</b> and <b>≈32× the energy</b>.</li></ol>' +
+    (m >= 9 ? '<div class="warn danger">Only five quakes of M9+ are in the whole instrument record. This is the top of what Earth does.</div>' : '') +
+    (m < 2.5 ? '<div class="warn good">Most people would feel nothing. Instruments, not bodies, notice quakes this size.</div>' : '');
+}
+$("mag").addEventListener("input", function(){ $("mag-num").value = $("mag").value; renderMag(); });
+$("mag-num").addEventListener("input", function(){ var m=num("mag-num"); if(isFinite(m)) $("mag").value = Math.max(0,Math.min(10,m)); renderMag(); });
+
+/* 2 compare */
+function renderCompare(){
+  var a = num("cmp-a"), b = num("cmp-b");
+  if(!isFinite(a)||!isFinite(b)){ $("cmp-answer").innerHTML="Type two magnitudes."; return; }
+  var big = Math.max(a,b), small = Math.min(a,b), d = big-small;
+  $("cmp-answer").innerHTML =
+    '<div class="big">M' + big.toFixed(1) + ' vs M' + small.toFixed(1) + ': ' +
+    fmtBig(energyRatio(big,small)) + '× the energy</div>' +
+    '<div class="chips"><span class="chip">Wave height <b>' + fmtBig(amplitudeRatio(big,small)) + '×</b></span>' +
+    '<span class="chip">Energy <b>' + fmtBig(energyRatio(big,small)) + '×</b></span>' +
+    '<span class="chip">M' + big.toFixed(1) + ' ≈ <b>' + tntWords(big) + '</b></span>' +
+    '<span class="chip">M' + small.toFixed(1) + ' ≈ <b>' + tntWords(small) + '</b></span></div>' +
+    '<ol class="steps"><li>Difference = <b>' + d.toFixed(1) + '</b> magnitude steps.</li>' +
+    '<li>Wave height ratio = 10<sup>' + d.toFixed(1) + '</sup> = <b>' + fmtBig(amplitudeRatio(big,small)) + '×</b>.</li>' +
+    '<li>Energy ratio = 10<sup>1.5 × ' + d.toFixed(1) + '</sup> = <b>' + fmtBig(energyRatio(big,small)) + '×</b>.</li>' +
+    '<li>So you would need about <b>' + fmtBig(equivalentCount(big,small)) + '</b> M' + small.toFixed(1) +
+    ' quakes to match one M' + big.toFixed(1) + ' in energy. (Damage does not add up like energy — one shallow quake under a city is its own story.)</li></ol>';
+}
+$("cmp-a").addEventListener("input", renderCompare); $("cmp-b").addEventListener("input", renderCompare);
+
+/* 3 largest */
+$("largest-table").querySelector("tbody").innerHTML = LARGEST.map(function(q){
+  return '<tr class="clickable" data-m="'+q.m+'"><td class="num"><b>'+q.m.toFixed(1)+'</b></td><td>'+esc(q.where)+
+    '</td><td>'+q.when+'</td><td class="num">'+fmtSci(energyJoules(q.m))+' J</td><td class="num">'+tntWords(q.m)+
+    '</td><td class="num">'+fmtBig(equivalentCount(q.m,6))+'</td></tr>';
+}).join("");
+$("largest-table").addEventListener("click", function(e){
+  var tr = e.target.closest("tr[data-m]"); if(!tr) return;
+  $("mag").value = tr.dataset.m; $("mag-num").value = tr.dataset.m; renderMag();
+  document.getElementById("magnitude").scrollIntoView({behavior:"smooth"});
+});
+
+/* 4 waves */
+function drawSeismo(dist){
+  var t = waveTimes(dist), T = Math.max(t.s*1.7, 10), W=960, H=240, mid=130;
+  function x(sec){ return 50 + (W-90) * sec / T; }
+  var pts = [];
+  for(var i=0;i<=240;i++){
+    var sec = T*i/240, y = 0;
+    if(sec >= t.p) y += Math.sin(sec*9) * 7 * Math.exp(-(sec-t.p)/(T*0.5));
+    if(sec >= t.s) y += Math.sin(sec*5.2) * 52 * Math.exp(-(sec-t.s)/(T*0.35)) + Math.sin(sec*11)*14*Math.exp(-(sec-t.s)/(T*0.3));
+    pts.push(x(sec).toFixed(1)+","+(mid-y).toFixed(1));
+  }
+  $("seismo").innerHTML =
+    '<line x1="50" y1="'+mid+'" x2="'+(W-40)+'" y2="'+mid+'" stroke="#26355a" stroke-width="1"/>' +
+    '<polyline points="'+pts.join(" ")+'" fill="none" stroke="#f59e5c" stroke-width="2"/>' +
+    '<line x1="'+x(t.p)+'" y1="30" x2="'+x(t.p)+'" y2="205" stroke="#5aa9e6" stroke-dasharray="5 4"/>' +
+    '<line x1="'+x(t.s)+'" y1="30" x2="'+x(t.s)+'" y2="205" stroke="#ef6f6f" stroke-dasharray="5 4"/>' +
+    '<text x="'+(x(t.p)+6)+'" y="48" fill="#5aa9e6" font-size="16" font-weight="700">P arrives '+t.p.toFixed(1)+' s</text>' +
+    '<text x="'+Math.min(x(t.s)+6, W-230)+'" y="48" fill="#ef6f6f" font-size="16" font-weight="700">S arrives '+t.s.toFixed(1)+' s</text>' +
+    '<text x="50" y="228" fill="#9db0d0" font-size="14">time → (illustration from arrival times, not a real seismogram)</text>';
+}
+function renderWaves(fromSP){
+  var dist;
+  if(fromSP){ var gap = num("wave-sp"); if(!isFinite(gap)||gap<0){ $("wave-answer").innerHTML="Type a gap in seconds."; return; }
+    dist = distanceFromSP(gap); $("wave-dist").value = Math.round(dist*10)/10;
+  } else { dist = num("wave-dist"); if(!isFinite(dist)||dist<0){ $("wave-answer").innerHTML="Type a distance in km."; return; }
+    $("wave-sp").value = Math.round(waveTimes(dist).gap*10)/10; }
+  var t = waveTimes(dist); drawSeismo(dist);
+  $("wave-answer").innerHTML =
+    '<div class="big">' + fmtBig(dist) + ' km away: P at ' + t.p.toFixed(1) + ' s, strong S shaking at ' + t.s.toFixed(1) + ' s</div>' +
+    '<div class="chips"><span class="chip">S-minus-P gap <b>' + t.gap.toFixed(1) + ' s</b></span>' +
+    '<span class="chip">Rule of thumb <b>≈8 km per second</b> of gap</b></span>' +
+    '<span class="chip">Warning window after P <b>' + t.gap.toFixed(1) + ' s</b></span></div>' +
+    '<ol class="steps"><li>P time = ' + fmtBig(dist) + ' ÷ 6.0 = <b>' + t.p.toFixed(1) + ' s</b>.</li>' +
+    '<li>S time = ' + fmtBig(dist) + ' ÷ 3.5 = <b>' + t.s.toFixed(1) + ' s</b>.</li>' +
+    '<li>Gap = <b>' + t.gap.toFixed(1) + ' s</b> — that gap is the early-warning gift: systems that detect P can warn people before S shaking, if the quake is far enough away.</li></ol>' +
+    (dist < 30 ? '<div class="warn">Very close: the gap is only seconds. Early warning helps least exactly where shaking is worst — Drop, Cover, Hold On is the protection here.</div>' : '');
+}
+$("wave-dist").addEventListener("input", function(){ renderWaves(false); });
+$("wave-sp").addEventListener("input", function(){ renderWaves(true); });
+
+/* 5 depth */
+var DEP_PRESETS = [
+  ["Shallow under a city",6.3,10,10],["Same quake, deep",6.3,10,400],
+  ["Big but far offshore",7.8,300,20],["Deep giant, felt far away",7.5,100,600]];
+$("dep-presets").innerHTML = DEP_PRESETS.map(function(p,i){ return '<button data-i="'+i+'">'+p[0]+'</button>'; }).join("");
+$("dep-presets").addEventListener("click", function(e){
+  var b=e.target.closest("button"); if(!b) return; var p=DEP_PRESETS[+b.dataset.i];
+  $("dep-mag").value=p[1]; $("dep-epi").value=p[2]; $("dep-depth").value=p[3]; renderDepth();
+});
+function renderDepth(){
+  var m=num("dep-mag"), epi=num("dep-epi"), dep=num("dep-depth");
+  if(!isFinite(m)||!isFinite(epi)||!isFinite(dep)||epi<0||dep<0){ $("dep-answer").innerHTML="Fill in magnitude, map distance and depth."; return; }
+  var hypo = hypocentralDistance(epi,dep), dc = depthClass(dep), rel = spreadingRelative(hypo);
+  $("dep-answer").innerHTML =
+    '<div class="big">True distance from the rupture to you: ' + fmtBig(hypo) + ' km (' + dc.name.toLowerCase() + ' quake)</div>' +
+    '<p class="plain" style="margin:6px 0 0">' + dc.note + '</p>' +
+    '<div class="chips"><span class="chip">Hypocentral distance <b>' + fmtBig(hypo) + ' km</b></span>' +
+    '<span class="chip">Energy density vs 10 km away <b>≈ ' + (rel>=0.01?fmtBig(rel):fmtSci(rel)) + '×</b> (spreading only)</span>' +
+    '<span class="chip">P arrives ≈ <b>' + waveTimes(hypo).p.toFixed(1) + ' s</b></span>' +
+    '<span class="chip">S arrives ≈ <b>' + waveTimes(hypo).s.toFixed(1) + ' s</b></span></div>' +
+    '<ol class="steps"><li>True distance = √(' + fmtBig(epi) + '² + ' + fmtBig(dep) + '²) = <b>' + fmtBig(hypo) + ' km</b> — depth counts as distance.</li>' +
+    '<li>Wave energy spreads over a growing sphere, so density falls roughly as 1/distance². That one fact explains most of “same magnitude, different disaster”.</li>' +
+    '<li>Soil and buildings then multiply or soften what arrives: soft ground and weak buildings are where intensity — and tragedy — climb.</li></ol>' +
+    '<div class="warn">This is a teaching illustration (geometric spreading only), not a shaking forecast. Real intensity needs local soil, fault direction and building data.</div>';
+}
+["dep-mag","dep-epi","dep-depth"].forEach(function(id){ $(id).addEventListener("input", renderDepth); });
+
+/* 6 moment */
+function renderMoment(){
+  var mu=num("mom-mu"), len=num("mom-len"), wid=num("mom-wid"), slip=num("mom-slip");
+  if([mu,len,wid,slip].some(function(v){return !isFinite(v)||v<=0;})){ $("mom-answer").innerHTML="Fill in stiffness, length, width and slip (all above zero)."; return; }
+  var m0 = momentFromFault(mu,len,wid,slip), mw = magnitudeFromMoment(m0);
+  $("mom-answer").innerHTML =
+    '<div class="big">Mw ' + mw.toFixed(2) + ' — a fault ' + fmtBig(len) + ' × ' + fmtBig(wid) + ' km slipping ' + fmtBig(slip) + ' m</div>' +
+    '<div class="chips"><span class="chip">Fault area <b>' + fmtBig(len*wid) + ' km²</b></span>' +
+    '<span class="chip">Seismic moment M₀ <b>' + fmtSci(m0) + ' N·m</b></span>' +
+    '<span class="chip">Energy ≈ <b>' + tntWords(mw) + '</b></span></div>' +
+    '<ol class="steps"><li>M₀ = μ × A × D = ' + fmtBig(mu) + '×10⁹ × ' + fmtSci(len*wid*1e6,1) + ' m² × ' + fmtBig(slip) + ' m = <b>' + fmtSci(m0) + ' N·m</b>.</li>' +
+    '<li>Mw = ⅔ × (log₁₀ M₀ − 9.1) = <b>' + mw.toFixed(2) + '</b>.</li>' +
+    '<li>Try it: double the slip and Mw grows by only ~0.2. To gain a whole magnitude you need about 32× the moment — that is why M9 needs a fault hundreds of kilometres long.</li></ol>';
+}
+["mom-mu","mom-len","mom-wid","mom-slip"].forEach(function(id){ $(id).addEventListener("input", renderMoment); });
+
+/* 7 often + aftershocks */
+$("often-table").querySelector("tbody").innerHTML = FREQUENCY.map(function(f){
+  return '<tr><td><b>'+f.band+'</b></td><td>'+f.cls+'</td><td class="num">~'+f.perYear.toLocaleString("en-US")+'</td><td>'+f.words+'</td></tr>';
+}).join("");
+function renderAftershock(){
+  var m=num("aft-mag"), days=num("aft-days");
+  if(!isFinite(m)||!isFinite(days)||days<0){ $("aft-answer").innerHTML="Type a main magnitude and days since."; return; }
+  var largest = bathLargestAftershock(m), rate = omoriRelativeRate(days);
+  $("aft-answer").innerHTML =
+    '<div class="big">Largest aftershock usually ≈ M' + largest.toFixed(1) + '; rate now ≈ ' +
+    (rate>=0.01 ? fmtBig(rate*100)+"%" : fmtSci(rate*100)+"%") + ' of the first-day rate</div>' +
+    '<ol class="steps"><li>Båth\'s law: ' + m.toFixed(1) + ' − 1.2 = <b>' + largest.toFixed(1) + '</b> — a rule of thumb with wide scatter, not a promise.</li>' +
+    '<li>Omori\'s law (rate ∝ 1/time): at day ' + fmtBig(days) + ' the rate is about <b>' +
+    (rate>=0.01?fmtBig(rate*100)+"%":fmtSci(rate*100)+"%") + '</b> of day 1. Busy start, long tail.</li>' +
+    '<li>An M' + largest.toFixed(1) + ' aftershock under already-cracked buildings can still kill — this is why damaged buildings stay empty until inspected.</li></ol>';
+}
+$("aft-mag").addEventListener("input", renderAftershock); $("aft-days").addEventListener("input", renderAftershock);
+
+/* 8 MMI */
+$("mmi-table").querySelector("tbody").innerHTML = MMI.map(function(r){
+  return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>';
+}).join("");
+
+/* learn cards */
+var LEARN = [
+  ["Plates, not cracks in a shell","Earth's outer layer is broken into slow-moving plates — a few centimetres a year, fingernail speed. Where they grind, lock and suddenly slip, that slip is an earthquake."],
+  ["Locked, then let go","Faults do not slide smoothly. They lock while stress builds for decades or centuries, then slip metres in seconds. The long quiet is the loading, not safety."],
+  ["Richter vs moment magnitude","Richter (1935) measured wave height on one instrument type in California and saturates for giants. Moment magnitude measures the fault itself — area × slip × stiffness — so it keeps working up to M9.5."],
+  ["Why ×32 energy, ×10 wave","Magnitude steps multiply wave height by 10. Energy grows faster — about 10^1.5 ≈ 32 per step. Two steps: 100× the wave, 1,000× the energy."],
+  ["Depth is distance","A quake 400 km down is at least 400 km from every home, even directly overhead. That is why deep giants are felt across continents yet rarely destroy."],
+  ["Soil can betray you","Soft, wet soil shakes harder and longer than solid rock, and can briefly behave like liquid (liquefaction). Same quake, same distance — very different intensity."],
+  ["Tsunamis need vertical slip","Undersea quakes that lift or drop the seabed push the whole water column. That wave is small in deep ocean and grows as it reaches shallow coasts — long shaking by the sea means move to high ground."],
+  ["Forecast ≠ prediction","Scientists can honestly say 'this fault has a high chance of M7 in 30 years'. Nobody can honestly say 'next Tuesday at 3 pm'. The first saves lives through building codes; the second is a sales pitch."]
+];
+$("learn-grid").innerHTML = LEARN.map(function(c){ return '<div class="learn-card"><h3>'+c[0]+'</h3><p>'+c[1]+'</p></div>'; }).join("");
+
+/* quiz */
+var quiz = makeQuiz(), answered = 0, correct = 0;
+$("quiz-box").innerHTML = quiz.map(function(q,qi){
+  return '<div class="quiz-q"><p>'+(qi+1)+'. '+esc(q.q)+'</p><div class="quiz-opts">' +
+    q.opts.map(function(o,oi){ return '<button data-q="'+qi+'" data-o="'+oi+'">'+esc(o)+'</button>'; }).join("") +
+    '</div><div class="why" id="why-'+qi+'" hidden></div></div>';
+}).join("");
+$("quiz-box").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-q]"); if(!b || b.disabled) return;
+  var qi=+b.dataset.q, oi=+b.dataset.o, q=quiz[qi];
+  var btns = $("quiz-box").querySelectorAll('button[data-q="'+qi+'"]');
+  btns.forEach(function(x){ x.disabled = true; if(+x.dataset.o===q.right) x.className="right"; });
+  if(oi!==q.right) b.className="wrong"; else correct++;
+  answered++;
+  var why = $("why-"+qi); why.hidden=false; why.textContent = (oi===q.right?"Right. ":"Not quite. ") + q.why;
+  if(answered===quiz.length){
+    var s=$("quiz-score"); s.hidden=false;
+    s.innerHTML = '<div class="big">Score: '+correct+' / '+quiz.length+'</div><p class="plain" style="margin:6px 0 0">' +
+      (correct===quiz.length ? "Perfect — the multiplication is yours now." :
+       correct>=6 ? "Strong. The one idea to keep: each step ×10 wave, ×32 energy." :
+       "Good start — drag the magnitude slider again and watch the energy run away, then retry by reloading.") + '</p>';
+  }
+});
+
+/* first paint */
+renderMag(); renderCompare(); renderWaves(false); renderDepth(); renderMoment(); renderAftershock();
+</script>
+</body>
+</html>
